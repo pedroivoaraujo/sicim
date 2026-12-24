@@ -41,4 +41,20 @@ class DockerConfigGuardRailTest extends TestCase
         // Guard rail: volume anônimo /app/node_modules cria diretório vazio; verificar .bin
         $this->assertStringContainsString('node_modules/.bin', $content);
     }
+
+    public function test_postgres_19_volume_mounts_at_var_lib_postgresql_not_data_subdir(): void
+    {
+        $composePath = dirname(__DIR__, 3) . '/docker-compose.yml';
+        if (! file_exists($composePath)) {
+            $this->markTestSkipped('Monorepo docker-compose.yml is not mounted inside this container.');
+        }
+
+        $content = file_get_contents($composePath);
+        $this->assertIsString($content);
+        $this->assertStringContainsString('postgres:19-alpine', $content);
+
+        // Guard rail: no Postgres 18+, o mount deve ser /var/lib/postgresql e não /var/lib/postgresql/data
+        $this->assertStringContainsString('postgres_data:/var/lib/postgresql', $content);
+        $this->assertStringNotContainsString('/var/lib/postgresql/data', $content);
+    }
 }

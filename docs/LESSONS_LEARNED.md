@@ -30,3 +30,9 @@ Todo erro ou falha corrigida no projeto deve ser documentada aqui no mesmo turno
 - **Causa Raiz:** (1) O arquivo `@govbr-ds/core/dist/core.min.css` não define a classe utilitária `.sr-only`, fazendo o texto oculto para leitores de tela vazar visualmente e empurrar o ícone para fora do botão circular; (2) O servidor Vite em execução no container `sicim-frontend` havia cacheado erro de resolução antes da sincronização do `node_modules` no volume anônimo.
 - **Correção Aplicada:** Definida a classe `.sr-only` e reforçada a `font-family` de `.fas`/`.fa-solid` em `frontend/src/assets/main.css`, além de reiniciar o container `sicim-frontend`.
 - **Teste de Blindagem (Guard Rail):** `frontend/tests/guard-rails.test.mjs`.
+
+### 2026-12-23 — Falha ao iniciar `postgres:19-alpine` com volume montado em `/var/lib/postgresql/data`
+- **Contexto / Sintoma:** `sicim-postgres` encerrou com código `1` ao subir o `docker compose`, informando erro de compatibilidade de diretório de dados para PostgreSQL 18+.
+- **Causa Raiz:** A partir do PostgreSQL 18+, a imagem oficial Docker exige que o volume seja montado em `/var/lib/postgresql` (e não `/var/lib/postgresql/data`), organizando os dados em subdiretório versionado para compatibilidade com `pg_ctlcluster`/`pg_upgrade`.
+- **Correção Aplicada:** Alterado o volume em `docker-compose.yml` para `postgres_data:/var/lib/postgresql`.
+- **Teste de Blindagem (Guard Rail):** `backend/tests/Unit/DockerConfigGuardRailTest.php::test_postgres_19_volume_mounts_at_var_lib_postgresql_not_data_subdir`.
