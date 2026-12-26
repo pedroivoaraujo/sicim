@@ -22,7 +22,15 @@ const feedback = ref({ type: '', text: '' })
 const levelFormOpen = ref(false)
 const editingLevelId = ref(null)
 const savingLevel = ref(false)
-const levelForm = ref({ code: '', name: '', description: '' })
+const levelForm = ref({
+  code: '',
+  name: '',
+  description: '',
+  name_en: '',
+  description_en: '',
+  name_es: '',
+  description_es: '',
+})
 
 // Formulário de Sufixo (-)
 const suffixFormOpen = ref(false)
@@ -77,7 +85,15 @@ async function openLevel(levelId) {
 async function openCreateLevel() {
   clearFeedback()
   editingLevelId.value = null
-  levelForm.value = { code: '', name: '', description: '' }
+  levelForm.value = {
+    code: '',
+    name: '',
+    description: '',
+    name_en: '',
+    description_en: '',
+    name_es: '',
+    description_es: '',
+  }
   levelFormOpen.value = true
 
   try {
@@ -95,6 +111,10 @@ function openEditLevel(level) {
     code: level.code,
     name: level.name,
     description: level.description,
+    name_en: level.name_en || '',
+    description_en: level.description_en || '',
+    name_es: level.name_es || '',
+    description_es: level.description_es || '',
   }
   levelFormOpen.value = true
 }
@@ -343,13 +363,51 @@ onMounted(loadRoot)
           </div>
           <div class="col-12">
             <div class="br-textarea">
-              <label for="level-description">Descrição Organológica deste Nível</label>
+              <label for="level-description">Descrição Organológica (Português — A&amp;S)</label>
               <textarea
                 id="level-description"
                 v-model="levelForm.description"
                 rows="3"
                 placeholder="Descreva a característica organológica adicionada por este nível..."
                 required
+              ></textarea>
+            </div>
+          </div>
+          <div class="col-12 col-md-6">
+            <div class="br-input mb-2">
+              <label for="level-name-en">Nome em Inglês (H-S / MIMO)</label>
+              <input
+                id="level-name-en"
+                v-model="levelForm.name_en"
+                type="text"
+                placeholder="Ex.: Idiophones"
+              />
+            </div>
+            <div class="br-textarea">
+              <label for="level-description-en">Descrição em Inglês (H-S / MIMO)</label>
+              <textarea
+                id="level-description-en"
+                v-model="levelForm.description_en"
+                rows="3"
+              ></textarea>
+            </div>
+          </div>
+          <div class="col-12 col-md-6">
+            <div class="br-input mb-2">
+              <label for="level-name-es">Nome em Espanhol (B / JiN / UCM)</label>
+              <input
+                id="level-name-es"
+                v-model="levelForm.name_es"
+                type="text"
+                placeholder="Ex.: Idiófonos"
+              />
+            </div>
+            <div class="br-textarea">
+              <label for="level-description-es">Descrição em Espanhol (B / JiN / UCM)</label>
+              <textarea
+                id="level-description-es"
+                v-model="levelForm.description_es"
+                rows="3"
               ></textarea>
             </div>
           </div>
@@ -381,38 +439,41 @@ onMounted(loadRoot)
         Nenhum subnível cadastrado neste nível até o momento.
       </div>
 
-      <div v-else class="br-table">
+      <div v-else class="br-table" style="overflow-x: auto">
         <table>
           <thead>
             <tr>
-              <th scope="col">Código H-S</th>
+              <th scope="col" class="text-nowrap">Código H-S</th>
               <th scope="col">Nome do Nível</th>
               <th scope="col">Descrição</th>
-              <th scope="col">Subníveis</th>
-              <th scope="col">Ações</th>
+              <th scope="col" class="text-nowrap">Subníveis</th>
+              <th scope="col" class="text-nowrap">Ações</th>
             </tr>
           </thead>
           <tbody>
             <tr v-for="level in levels" :key="level.id">
-              <td>
+              <td class="text-nowrap">
                 <span class="br-tag interaction small">{{ level.code }}</span>
               </td>
               <td class="text-bold">{{ level.name }}</td>
               <td>{{ level.description }}</td>
-              <td>{{ level.children_count }}</td>
-              <td>
-                <div class="d-flex flex-wrap gap-1">
+              <td class="text-center">{{ level.children_count }}</td>
+              <td class="text-nowrap">
+                <div class="d-flex flex-nowrap align-items-center gap-1">
                   <button
                     type="button"
-                    class="br-button secondary small"
+                    class="br-button tertiary small"
+                    aria-label="Abrir subníveis"
+                    title="Subníveis"
                     @click="openLevel(level.id)"
                   >
-                    Subníveis
+                    <i class="fas fa-sitemap" aria-hidden="true"></i>
                   </button>
                   <button
                     type="button"
                     class="br-button tertiary small"
                     aria-label="Editar nível"
+                    title="Editar nível"
                     @click="openEditLevel(level)"
                   >
                     <i class="fas fa-edit" aria-hidden="true"></i>
@@ -421,6 +482,7 @@ onMounted(loadRoot)
                     type="button"
                     class="br-button tertiary small"
                     aria-label="Remover nível"
+                    title="Remover nível"
                     @click="handleDeleteLevel(level)"
                   >
                     <i class="fas fa-trash-alt" aria-hidden="true"></i>

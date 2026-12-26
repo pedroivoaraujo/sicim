@@ -17,6 +17,10 @@ class HornbostelSachsLevel extends Model
         'code',
         'name',
         'description',
+        'name_en',
+        'description_en',
+        'name_es',
+        'description_es',
         'depth',
     ];
 

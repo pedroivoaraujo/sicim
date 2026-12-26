@@ -15,6 +15,7 @@
 - [x] Página Inicial do SICIM implementada (`docs/specs/01-homepage-govbr.md`) com base no GovBR-DS e no artigo do autor
 - [x] Autenticação da Área Restrita com **Laravel Sanctum** (`docs/specs/02-autenticacao-area-restrita.md`)
 - [x] Módulo de Níveis, Subníveis, Descrições Cumulativas e Sufixos (`-`) Hornbostel-Sachs (`docs/specs/03-niveis-hornbostel-sachs.md`)
+- [x] Importação completa das 680 categorias Hornbostel-Sachs do apêndice para o PostgreSQL 19 (`HornbostelSachsImportSeeder`, com campos PT/EN/ES prontos para revisão na Área Restrita)
 - [ ] Gate de Especificação do Cadastro de Instrumentos Musicais (catalogação assistida, propagação hierárquica e múltiplas classificações `+` no PostgreSQL 19)
 
 ## Decisões Arquiteturais

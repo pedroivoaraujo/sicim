@@ -40,6 +40,10 @@ class HornbostelSachsController extends Controller
             'code' => $level->code,
             'name' => $level->name,
             'description' => $level->description,
+            'name_en' => $level->name_en,
+            'description_en' => $level->description_en,
+            'name_es' => $level->name_es,
+            'description_es' => $level->description_es,
             'depth' => $level->depth,
             'children_count' => $level->children_count,
             'suffixes_count' => $level->suffixes_count,
@@ -72,6 +76,10 @@ class HornbostelSachsController extends Controller
                 'code' => $level->code,
                 'name' => $level->name,
                 'description' => $level->description,
+                'name_en' => $level->name_en,
+                'description_en' => $level->description_en,
+                'name_es' => $level->name_es,
+                'description_es' => $level->description_es,
                 'depth' => $level->depth,
                 'cumulative_description' => $level->cumulativeDescription(),
                 'ancestors' => $ancestors,
@@ -81,6 +89,10 @@ class HornbostelSachsController extends Controller
                     'code' => $child->code,
                     'name' => $child->name,
                     'description' => $child->description,
+                    'name_en' => $child->name_en,
+                    'description_en' => $child->description_en,
+                    'name_es' => $child->name_es,
+                    'description_es' => $child->description_es,
                     'depth' => $child->depth,
                     'children_count' => $child->children_count,
                     'suffixes_count' => $child->suffixes_count,
@@ -118,6 +130,10 @@ class HornbostelSachsController extends Controller
             'code' => ['nullable', 'string', 'max:64', 'unique:hornbostel_sachs_levels,code'],
             'name' => ['required', 'string', 'max:255'],
             'description' => ['required', 'string'],
+            'name_en' => ['nullable', 'string', 'max:255'],
+            'description_en' => ['nullable', 'string'],
+            'name_es' => ['nullable', 'string', 'max:255'],
+            'description_es' => ['nullable', 'string'],
         ]);
 
         $parentId = $validated['parent_id'] ?? null;
@@ -142,6 +158,10 @@ class HornbostelSachsController extends Controller
             'code' => $code,
             'name' => trim($validated['name']),
             'description' => trim($validated['description']),
+            'name_en' => isset($validated['name_en']) ? trim($validated['name_en']) : null,
+            'description_en' => isset($validated['description_en']) ? trim($validated['description_en']) : null,
+            'name_es' => isset($validated['name_es']) ? trim($validated['name_es']) : null,
+            'description_es' => isset($validated['description_es']) ? trim($validated['description_es']) : null,
             'depth' => $depth,
         ]);
 
@@ -164,12 +184,20 @@ class HornbostelSachsController extends Controller
             ],
             'name' => ['required', 'string', 'max:255'],
             'description' => ['required', 'string'],
+            'name_en' => ['nullable', 'string', 'max:255'],
+            'description_en' => ['nullable', 'string'],
+            'name_es' => ['nullable', 'string', 'max:255'],
+            'description_es' => ['nullable', 'string'],
         ]);
 
         $level->update([
             'code' => trim($validated['code']),
             'name' => trim($validated['name']),
             'description' => trim($validated['description']),
+            'name_en' => isset($validated['name_en']) ? trim($validated['name_en']) : null,
+            'description_en' => isset($validated['description_en']) ? trim($validated['description_en']) : null,
+            'name_es' => isset($validated['name_es']) ? trim($validated['name_es']) : null,
+            'description_es' => isset($validated['description_es']) ? trim($validated['description_es']) : null,
         ]);
 
         return response()->json([
@@ -284,6 +312,10 @@ class HornbostelSachsController extends Controller
             'code' => $level->code,
             'name' => $level->name,
             'description' => $level->description,
+            'name_en' => $level->name_en,
+            'description_en' => $level->description_en,
+            'name_es' => $level->name_es,
+            'description_es' => $level->description_es,
             'depth' => $level->depth,
             'cumulative_description' => $level->cumulativeDescription(),
             'children_count' => $level->children_count,

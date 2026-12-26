@@ -1,23 +1,18 @@
 # HANDOFF.md — Checkpoint de Retomada
 
-**Sessão:** Níveis, subníveis, descrições cumulativas e sufixos (-) Hornbostel-Sachs
+**Sessão:** Importação multilíngue (PT/EN/ES) das 680 categorias Hornbostel-Sachs
 **Data:** 2026-12-25
 
 ## O que foi concluído e validado
-1. **Especificação:** `docs/specs/03-niveis-hornbostel-sachs.md`.
-2. **Backend (`Laravel 13 + PostgreSQL 19`):**
-   - Migration `2026_12_25_000001_create_hornbostel_sachs_tables.php` executada no PostgreSQL 19.
-   - Models `HornbostelSachsLevel` (ancestrais, descrição cumulativa, `suggestNextCode`) e `HornbostelSachsSuffix` (`normalizeCode`).
-   - Controller `HornbostelSachsController` e rotas em `routes/api.php` (públicas `/api/classification/*` e protegidas `/api/admin/classification/*`).
-   - Seeder `HornbostelSachsSeeder` populado no PostgreSQL 19.
+1. **Banco de Dados (`PostgreSQL 19`):**
+   - Migration `2026_12_25_000002_add_multilingual_columns_to_hornbostel_sachs_levels.php` executada (`name_en`, `description_en`, `name_es`, `description_es`).
+   - Importados **680 registros** via `HornbostelSachsImportSeeder` a partir de `backend/database/data/hornbostel_sachs_import.json` (547 com inglês `B&W`/`MIMO`, 528 com espanhol mais completo entre `B`/`JiN`/`UCM`, e português preservando os termos já curados e usando `OP`/marcação `[Revisar PT]` onde `A&S` estava cortada no PDF).
+2. **UI de Revisão (`Área Restrita`):**
+   - `AdminClassificationView.vue` (`/area-restrita/classificacao`) atualizado para editar nome e descrição em Português (`A&S`), Inglês (`H-S`/`MIMO`) e Espanhol (`B`/`JiN`/`UCM`).
+3. **Validação:**
    - `cd backend && php artisan test`: **13 testes passando** (61 asserções).
-3. **Frontend (`Vue 3.5 + GovBR-DS`):**
-   - `frontend/src/services/classificationApi.js`
-   - `frontend/src/views/AdminClassificationView.vue` (`/area-restrita/classificacao`, protegido por Sanctum)
-   - `frontend/src/views/PublicClassificationView.vue` (`/classificacao`, consulta pública)
-   - `npm --prefix frontend test` (2/2), `lint` (0 erros) e `build` (271 ms) validados.
+   - `npm --prefix frontend test` (2/2), `lint` (0 erros) e `build` (284 ms) validados.
 
-## Próximos passos (Bloqueados pelo Gate de Especificação)
-Antes de codificar o CRUD de **Instrumentos Musicais** (`/instrumentos` e `/area-restrita/instrumentos`), validar com o usuário:
-1. Campos do instrumento (nome, nomes alternativos, descrição, detalhes técnicos, origem, materiais, URL de imagem/mídia).
-2. Regras de vínculo com Hornbostel-Sachs: classificação assistida na árvore, propagação para níveis superiores/inferiores e múltiplas classificações (`+`) com texto `"Este instrumento também é: ..."`.
+## Próximos passos
+1. Revisão pelo usuário dos registros importados em `/area-restrita/classificacao` (ajustando as descrições em português da coluna `A&S`).
+2. Gate de Especificação do CRUD de **Instrumentos Musicais** (`/instrumentos` e `/area-restrita/instrumentos`).
