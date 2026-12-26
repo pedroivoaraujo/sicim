@@ -1,9 +1,9 @@
 # STATUS.md — Sistema de Classificação de Instrumentos Musicais (SICIM)
 
-**Última atualização:** 2026-12-22
+**Última atualização:** 2026-12-25
 
 ## Stack Definida
-- **Backend:** Laravel 13 (`laravel/framework v13.47.0`) com PHP `8.5.13` (container `sicim-backend`) em `backend/`
+- **Backend:** Laravel 13 (`laravel/framework v13.47.0`) + Laravel Sanctum + PHP `8.5.13` em `backend/`
 - **Frontend:** Vue.js `3.5` (`vue ^3.5.47`, JavaScript, Vite, Vue Router, `@govbr-ds/core`, `@fortawesome/fontawesome-free`) em `frontend/`
 - **Banco de Dados:** PostgreSQL 19 (`postgres:19-alpine` no Docker Compose, porta `5432`)
 - **Infraestrutura Local:** Docker Compose (`docker-compose.yml` + `docker/`)
@@ -11,16 +11,14 @@
 
 ## Estado Atual
 - [x] Estrutura de governança e continuidade criada (`AGENTS.md`, `STATUS.md`, `HANDOFF.md`, `docs/LESSONS_LEARNED.md`)
-- [x] Instalação base do Laravel 13 em `backend/` (`php artisan test` validado)
-- [x] Instalação base do Vue 3.5 (JavaScript) em `frontend/` + `@govbr-ds/core`
-- [x] Página Inicial do SICIM implementada (`docs/specs/01-homepage-govbr.md`) com base no GovBR-DS, MVIM e MIMO
 - [x] Configuração Docker (`docker/` e `docker-compose.yml`) com PHP 8.5.13 + Nginx + Vue 3.5 + PostgreSQL 19
-- [x] Concepção original do SICIM documentada a partir do capítulo do autor em `docs/specs/00-concepcao-sicim.md`
-- [ ] Gate de Especificação das features de domínio (Hornbostel-Sachs + Instrumentos + Área Restrita no PostgreSQL 19)
+- [x] Página Inicial do SICIM implementada (`docs/specs/01-homepage-govbr.md`) com base no GovBR-DS e no artigo do autor
+- [x] Autenticação da Área Restrita com **Laravel Sanctum** (`docs/specs/02-autenticacao-area-restrita.md`): API `/api/auth/*`, tela `/area-restrita/login`, painel `/area-restrita` e guard de rota
+- [ ] Gate de Especificação dos módulos de domínio (Árvore Hornbostel-Sachs com sufixos `-` e Instrumentos com múltiplas classificações `+` no PostgreSQL 19)
 
 ## Decisões Arquiteturais
 1. **Separação `backend/` e `frontend/`:** Monorepo com dois diretórios independentes orquestrados localmente via Docker Compose.
-2. **Design System:** Adoção de `@govbr-ds/core` (Padrão Digital de Governo) com tipografia `Rawline`, acessibilidade (skip link) e referências organológicas MVIM/MIMO (5 grandes classes Hornbostel-Sachs).
-3. **Banco de Dados:** Substituição do Firebase pelo **PostgreSQL 19** (`pdo_pgsql` no PHP 8.5.13), com migrations e modelos relacionais nativos do Laravel 13.
-4. **Controle de Acesso e Navegação:** Menu público com 4 itens (`Início`, `Classificação Hornbostel-Sachs`, `Catálogo de Instrumentos`, `Área Restrita`). O cadastro de níveis de classificação e de novos instrumentos será exclusivo da `Área Restrita` autenticada.
-5. **Gate de Suposição Zero:** Nenhuma lógica de negócio de Hornbostel-Sachs ou Instrumentos será implementada antes da aprovação da especificação pelo usuário.
+2. **Design System:** Adoção de `@govbr-ds/core` (Padrão Digital de Governo) com tipografia `Rawline` e textos da concepção original do SICIM.
+3. **Banco de Dados:** PostgreSQL 19 (`pdo_pgsql` no PHP 8.5.13).
+4. **Autenticação:** Laravel Sanctum com `Bearer Token` stateless (`/api/auth/login`, `/api/auth/me`, `/api/auth/logout`) e sem auto-cadastro público.
+5. **Controle de Acesso e Navegação:** Menu público com 4 itens (`Início`, `Classificação Hornbostel-Sachs`, `Catálogo de Instrumentos`, `Área Restrita`). Cadastros restritos exclusivamente à `Área Restrita` autenticada.

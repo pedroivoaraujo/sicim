@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { useAuth } from '@/stores/auth'
 import HomeView from '../views/HomeView.vue'
 
 const router = createRouter({
@@ -30,14 +31,16 @@ const router = createRouter({
       },
     },
     {
+      path: '/area-restrita/login',
+      name: 'restricted-login',
+      component: () => import('../views/LoginView.vue'),
+      meta: { guestOnly: true },
+    },
+    {
       path: '/area-restrita',
       name: 'restricted-area',
-      component: () => import('../views/ModulePendingView.vue'),
-      props: {
-        title: 'Área Restrita',
-        description:
-          'Ambiente autenticado exclusivo para o cadastro de novos níveis da classificação Hornbostel-Sachs e novos instrumentos musicais.',
-      },
+      component: () => import('../views/RestrictedAreaView.vue'),
+      meta: { requiresAuth: true },
     },
   ],
   scrollBehavior(to) {
@@ -46,6 +49,24 @@ const router = createRouter({
     }
     return { top: 0 }
   },
+})
+
+router.beforeEach(async (to) => {
+  const { isAuthenticated, ensureAuthChecked } = useAuth()
+  await ensureAuthChecked()
+
+  if (to.meta.requiresAuth && !isAuthenticated.value) {
+    return {
+      name: 'restricted-login',
+      query: { redirect: to.fullPath },
+    }
+  }
+
+  if (to.meta.guestOnly && isAuthenticated.value) {
+    return { name: 'restricted-area' }
+  }
+
+  return true
 })
 
 export default router
