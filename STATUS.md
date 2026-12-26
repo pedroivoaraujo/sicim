@@ -13,12 +13,14 @@
 - [x] Estrutura de governança e continuidade criada (`AGENTS.md`, `STATUS.md`, `HANDOFF.md`, `docs/LESSONS_LEARNED.md`)
 - [x] Configuração Docker (`docker/` e `docker-compose.yml`) com PHP 8.5.13 + Nginx + Vue 3.5 + PostgreSQL 19
 - [x] Página Inicial do SICIM implementada (`docs/specs/01-homepage-govbr.md`) com base no GovBR-DS e no artigo do autor
-- [x] Autenticação da Área Restrita com **Laravel Sanctum** (`docs/specs/02-autenticacao-area-restrita.md`): API `/api/auth/*`, tela `/area-restrita/login`, painel `/area-restrita` e guard de rota
-- [ ] Gate de Especificação dos módulos de domínio (Árvore Hornbostel-Sachs com sufixos `-` e Instrumentos com múltiplas classificações `+` no PostgreSQL 19)
+- [x] Autenticação da Área Restrita com **Laravel Sanctum** (`docs/specs/02-autenticacao-area-restrita.md`)
+- [x] Módulo de Níveis, Subníveis, Descrições Cumulativas e Sufixos (`-`) Hornbostel-Sachs (`docs/specs/03-niveis-hornbostel-sachs.md`)
+- [ ] Gate de Especificação do Cadastro de Instrumentos Musicais (catalogação assistida, propagação hierárquica e múltiplas classificações `+` no PostgreSQL 19)
 
 ## Decisões Arquiteturais
 1. **Separação `backend/` e `frontend/`:** Monorepo com dois diretórios independentes orquestrados localmente via Docker Compose.
 2. **Design System:** Adoção de `@govbr-ds/core` (Padrão Digital de Governo) com tipografia `Rawline` e textos da concepção original do SICIM.
 3. **Banco de Dados:** PostgreSQL 19 (`pdo_pgsql` no PHP 8.5.13).
 4. **Autenticação:** Laravel Sanctum com `Bearer Token` stateless (`/api/auth/login`, `/api/auth/me`, `/api/auth/logout`) e sem auto-cadastro público.
-5. **Controle de Acesso e Navegação:** Menu público com 4 itens (`Início`, `Classificação Hornbostel-Sachs`, `Catálogo de Instrumentos`, `Área Restrita`). Cadastros restritos exclusivamente à `Área Restrita` autenticada.
+5. **Classificação Hornbostel-Sachs:** Descrição organológica cumulativa calculada dinamicamente da raiz até o nível corrente, geração automática do próximo código H-S, proteção contra remoção de níveis com subníveis e normalização de sufixos `-`.
+6. **Controle de Acesso e Navegação:** Menu público com 4 itens (`Início`, `Classificação Hornbostel-Sachs`, `Catálogo de Instrumentos`, `Área Restrita`). Cadastros restritos exclusivamente à `Área Restrita` autenticada.

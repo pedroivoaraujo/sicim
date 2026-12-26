@@ -13,12 +13,7 @@ const router = createRouter({
     {
       path: '/classificacao',
       name: 'classification',
-      component: () => import('../views/ModulePendingView.vue'),
-      props: {
-        title: 'Classificação Hornbostel-Sachs',
-        description:
-          'Visualização pública e hierárquica completa das categorias e subcategorias da taxonomia Hornbostel-Sachs.',
-      },
+      component: () => import('../views/PublicClassificationView.vue'),
     },
     {
       path: '/instrumentos',
@@ -40,6 +35,12 @@ const router = createRouter({
       path: '/area-restrita',
       name: 'restricted-area',
       component: () => import('../views/RestrictedAreaView.vue'),
+      meta: { requiresAuth: true },
+    },
+    {
+      path: '/area-restrita/classificacao',
+      name: 'restricted-classification',
+      component: () => import('../views/AdminClassificationView.vue'),
       meta: { requiresAuth: true },
     },
   ],

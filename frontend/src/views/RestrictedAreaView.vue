@@ -65,10 +65,15 @@ async function handleLogout() {
             </h2>
           </div>
           <div class="card-content">
-            <p class="mb-0">
+            <p class="mb-3">
               Cadastro administrativo de níveis, subníveis, descrições cumulativas e sufixos
-              (<code>-</code>). Módulo preparado para o próximo Gate de Especificação.
+              (<code>-</code>).
             </p>
+          </div>
+          <div class="card-footer">
+            <RouterLink class="br-button primary" to="/area-restrita/classificacao">
+              Gerenciar níveis Hornbostel-Sachs
+            </RouterLink>
           </div>
         </article>
       </div>

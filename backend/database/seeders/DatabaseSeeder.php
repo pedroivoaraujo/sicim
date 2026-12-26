@@ -22,5 +22,7 @@ class DatabaseSeeder extends Seeder
                 'password' => 'sicim123',
             ]
         );
+
+        $this->call(HornbostelSachsSeeder::class);
     }
 }

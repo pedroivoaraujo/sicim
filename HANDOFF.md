@@ -1,23 +1,23 @@
 # HANDOFF.md — Checkpoint de Retomada
 
-**Sessão:** Autenticação da Área Restrita com Laravel Sanctum
+**Sessão:** Níveis, subníveis, descrições cumulativas e sufixos (-) Hornbostel-Sachs
 **Data:** 2026-12-25
 
 ## O que foi concluído e validado
-1. **Backend (`Laravel 13 + Sanctum + PostgreSQL 19`):**
-   - Instalado `laravel/sanctum` e migrada a tabela `personal_access_tokens` no PostgreSQL 19.
-   - Adicionado `HasApiTokens` em `backend/app/Models/User.php`.
-   - Criado `backend/app/Http/Controllers/Api/AuthController.php` (`login`, `me`, `logout`) e rotas em `backend/routes/api.php`.
-   - Criado comando `php artisan sicim:create-user` e seeder dev (`admin@sicim.local` / `sicim123`).
-   - Testes backend (`cd backend && php artisan test`): **9 testes passando** (28 asserções).
-   - Smoke test HTTP ao vivo em `http://localhost:8000/api/auth/login` retornando token Sanctum.
-2. **Frontend (`Vue 3.5 + GovBR-DS`):**
-   - Criado `frontend/src/stores/auth.js` com persistência em `localStorage` e validação via `/api/auth/me`.
-   - Criadas `frontend/src/views/LoginView.vue` (`/area-restrita/login`) e `frontend/src/views/RestrictedAreaView.vue` (`/area-restrita`) com guard no `frontend/src/router/index.js`.
-   - `npm --prefix frontend test` (2/2), `lint` (0 erros) e `build` (229 ms) validados.
+1. **Especificação:** `docs/specs/03-niveis-hornbostel-sachs.md`.
+2. **Backend (`Laravel 13 + PostgreSQL 19`):**
+   - Migration `2026_12_25_000001_create_hornbostel_sachs_tables.php` executada no PostgreSQL 19.
+   - Models `HornbostelSachsLevel` (ancestrais, descrição cumulativa, `suggestNextCode`) e `HornbostelSachsSuffix` (`normalizeCode`).
+   - Controller `HornbostelSachsController` e rotas em `routes/api.php` (públicas `/api/classification/*` e protegidas `/api/admin/classification/*`).
+   - Seeder `HornbostelSachsSeeder` populado no PostgreSQL 19.
+   - `cd backend && php artisan test`: **13 testes passando** (61 asserções).
+3. **Frontend (`Vue 3.5 + GovBR-DS`):**
+   - `frontend/src/services/classificationApi.js`
+   - `frontend/src/views/AdminClassificationView.vue` (`/area-restrita/classificacao`, protegido por Sanctum)
+   - `frontend/src/views/PublicClassificationView.vue` (`/classificacao`, consulta pública)
+   - `npm --prefix frontend test` (2/2), `lint` (0 erros) e `build` (271 ms) validados.
 
 ## Próximos passos (Bloqueados pelo Gate de Especificação)
-Antes de codificar os CRUDs da `Área Restrita`, validar com o usuário:
-1. Modelo relacional no PostgreSQL 19 (`hornbostel_sachs_levels`, `hornbostel_sachs_suffixes`, `instruments`, pivôs para múltiplas classificações `+` e propagação hierárquica).
-2. Campos exatos do cadastro de Instrumentos Musicais (descrição, detalhes técnicos, origem, imagens).
-3. Carga inicial (seed) com as grandes classes Hornbostel-Sachs em português brasileiro.
+Antes de codificar o CRUD de **Instrumentos Musicais** (`/instrumentos` e `/area-restrita/instrumentos`), validar com o usuário:
+1. Campos do instrumento (nome, nomes alternativos, descrição, detalhes técnicos, origem, materiais, URL de imagem/mídia).
+2. Regras de vínculo com Hornbostel-Sachs: classificação assistida na árvore, propagação para níveis superiores/inferiores e múltiplas classificações (`+`) com texto `"Este instrumento também é: ..."`.
