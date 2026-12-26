@@ -8,7 +8,7 @@ export const hornbostelSachsClasses = [
     icon: 'fa-solid fa-bell',
     summary:
       'Instrumentos cujo próprio corpo sólido, rígido e elástico vibra para produzir o som, sem necessidade de cordas ou membranas tensionadas.',
-    examples: ['Agogô (111.242)', 'Reco-reco (112.23)', 'Triângulo (111.211)'],
+    examples: ['Agogô (111.242)', 'Matraca (112.24)', 'Harpa de Boca (121.2)'],
     subclassesCount: 4,
   },
   {

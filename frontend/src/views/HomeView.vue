@@ -64,15 +64,16 @@ function clearFilters() {
         <div class="row align-items-center">
           <div class="col-12 col-lg-8 mb-4 mb-lg-0">
             <span class="sicim-hero__eyebrow">
-              Classificação Hornbostel-Sachs · Revisão MIMO 2011
+              Classificação Organológica · Sistema Hornbostel-Sachs
             </span>
             <h1 id="hero-title" class="sicim-hero__title">
               Sistema de Classificação de Instrumentos Musicais
             </h1>
             <p class="sicim-hero__subtitle">
-              Consulte fichas organológicas, descrições técnicas e a árvore decimal de
-              Hornbostel-Sachs, reunindo referências inspiradas no Museu Virtual de Instrumentos
-              Musicais (MVIM) e no Musical Instrument Museums Online (MIMO).
+              Ferramenta pedagógica e técnica para auxiliar na identificação, descrição e
+              classificação organológica de instrumentos musicais — em fontes visuais ou exemplares
+              reais — a partir de uma tradução consistente para o português brasileiro do sistema
+              Hornbostel-Sachs.
             </p>
 
             <!-- Busca Principal -->
@@ -152,9 +153,10 @@ function clearFilters() {
               </div>
               <div class="col-6 col-lg-12">
                 <div class="sicim-stat-box">
-                  <span class="sicim-stat-box__value">Taxonomia Decimal</span>
+                  <span class="sicim-stat-box__value">Descrição Cumulativa</span>
                   <span class="sicim-stat-box__label">
-                    Códigos hierárquicos baseados no princípio físico de produção sonora
+                    Taxonomia decimal multinível com suporte a sufixos (-) e múltiplas
+                    classificações (+)
                   </span>
                 </div>
               </div>
@@ -261,8 +263,8 @@ function clearFilters() {
               Instrumentos em Destaque
             </h2>
             <p class="mb-0 text-gray-80">
-              Fichas organológicas de referência (dados demonstrativos enquanto o catálogo Firebase
-              aguarda especificação).
+              Fichas organológicas de referência (dados demonstrativos enquanto o catálogo em
+              PostgreSQL 19 aguarda especificação).
             </p>
           </div>
           <RouterLink class="br-button secondary" to="/instrumentos">
@@ -359,8 +361,59 @@ function clearFilters() {
       </div>
     </section>
 
-    <!-- Seção 3: Acesso ao Sistema (Consulta Pública e Área Restrita) -->
-    <section class="py-5" aria-labelledby="gestao-title">
+    <!-- Seção 3: Concepção do SICIM (Baseada no artigo do autor) -->
+    <section class="py-5" aria-labelledby="sobre-sicim-title">
+      <div class="container-lg">
+        <div class="row g-4 align-items-stretch">
+          <div class="col-12 col-lg-7">
+            <h2 id="sobre-sicim-title" class="text-up-04 text-bold mb-2">
+              Concepção e Propósito do SICIM
+            </h2>
+            <p class="mb-3">
+              Desenvolvido a partir de uma revisão exaustiva da bibliografia do sistema proposto por
+              Erich von Hornbostel e Curt Sachs (1914) — incluindo traduções e ampliações posteriores
+              como o projeto MIMO —, o SICIM busca resolver inconsistências lexicográficas e
+              terminológicas na descrição dos níveis de classificação em português brasileiro.
+            </p>
+            <p class="mb-0">
+              Originalmente concebido para o conjunto de ferramentas da base de dados do
+              <strong>RIdIM-Brasil</strong> e ampliado para uso autônomo em pesquisas de campo e
+              estudos organológicos, o sistema permite que mesmo usuários sem formação prévia em
+              organologia classifiquem instrumentos passo a passo por meio de descrições cumulativas.
+            </p>
+          </div>
+
+          <div class="col-12 col-lg-5">
+            <article class="br-card h-100 p-3">
+              <div class="card-header">
+                <h3 class="text-up-02 text-bold mb-0">
+                  Princípios Estruturantes (Hornbostel-Sachs)
+                </h3>
+              </div>
+              <div class="card-content">
+                <ol class="pl-3 mb-0">
+                  <li class="mb-2">
+                    <strong>Matéria vibrante:</strong> qual a matéria que produz o som (define o
+                    primeiro nível da árvore).
+                  </li>
+                  <li class="mb-2">
+                    <strong>Modo de execução:</strong> de que maneira essa matéria é posta a vibrar
+                    pelo instrumentista.
+                  </li>
+                  <li class="mb-0">
+                    <strong>Construção e morfologia:</strong> qual a natureza, forma e eventuais
+                    recursos complementares (sufixos <code>-</code> e associações <code>+</code>).
+                  </li>
+                </ol>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seção 4: Acesso ao Sistema (Consulta Pública e Área Restrita) -->
+    <section class="py-5 bg-white border-top" aria-labelledby="gestao-title">
       <div class="container-lg">
         <h2 id="gestao-title" class="text-up-04 text-bold mb-1">
           Navegação e Área Restrita

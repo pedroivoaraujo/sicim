@@ -9,7 +9,7 @@ defineProps({
   description: {
     type: String,
     default:
-      'Este módulo aguarda a conclusão do Gate de Especificação (Suposição Zero) antes da implementação das regras de negócio e integração com o Firebase.',
+      'Este módulo aguarda a conclusão do Gate de Especificação (Suposição Zero) antes da implementação das regras de negócio e integração com o PostgreSQL 19.',
   },
 })
 </script>
@@ -41,8 +41,8 @@ defineProps({
         <div class="content">
           <span class="message-title">Gate de Especificação (Suposição Zero)</span>
           <span class="message-body">
-            Os campos, regras de validação da árvore Hornbostel-Sachs e coleções no Firestore serão
-            implementados após aprovação da especificação em <code>docs/specs/</code>.
+            Os campos, regras de validação da árvore Hornbostel-Sachs e tabelas no PostgreSQL 19
+            serão implementados após aprovação da especificação em <code>docs/specs/</code>.
           </span>
         </div>
       </div>
